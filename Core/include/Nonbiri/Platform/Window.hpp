@@ -37,6 +37,5 @@ namespace Nonbiri {
 			SDL_Renderer* m_Renderer = nullptr;
 	};
 	
-
 	
 }
