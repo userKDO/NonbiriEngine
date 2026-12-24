@@ -11,13 +11,13 @@ namespace Debug {
 
 	class Logger {
 		public:
-			void LogWarning(const std::string& log_msg);
-			void LogError(const std::string& log_msg);
-			void LogInfo(const std::string& log_msg);
+			static void LogWarning(const std::string& log_msg);
+			static void LogError(const std::string& log_msg);
+			static void LogInfo(const std::string& log_msg);
 		private:
-			void LogWarningInternal(const std::string& log_msg);
-			void LogErrorInternal(const std::string& log_msg);
-			void LogInfoInternal(const std::string& log_msg);
+			static void LogWarningInternal(const std::string& log_msg);
+			static void LogErrorInternal(const std::string& log_msg);
+			static void LogInfoInternal(const std::string& log_msg);
 			
 	};
 
