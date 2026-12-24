@@ -1,0 +1,26 @@
+#include <Nonbiri/Nonbiri.hpp>
+#include <iostream>
+
+int main(int argc, char* argv[]) {
+	try {
+		Nonbiri::WindowProps props;
+		props.Title = "Nonbiri Engine - Sandbox";
+		props.Width = 1280;
+		props.Height = 720;
+		
+		Nonbiri::Application app(props);
+		
+		app.GetWorld().system("StartupCheck")
+			.kind(flecs::OnStart)
+			.run([](flecs::iter& it) {
+				std::cout << "Flecs OnStart system executed\n";
+			});
+			
+		app.Run();
+	} catch (const std::exception& e) {
+		std::cerr << "Fatal Error: " << e.what() << "\n";
+		return -1;
+	}
+	
+	return 0;
+}
