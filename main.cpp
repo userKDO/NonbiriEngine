@@ -13,7 +13,7 @@ int main(int argc, char* argv[]) {
 		app.GetWorld().system("StartupCheck")
 			.kind(flecs::OnStart)
 			.run([](flecs::iter& it) {
-				std::cout << "Flecs OnStart system executed\n";
+				Debug::Logger::LogInfo("Flecs OnStart system executed");
 			});
 			
 		app.Run();
