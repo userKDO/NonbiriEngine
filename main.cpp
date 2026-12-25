@@ -10,6 +10,10 @@ int main(int argc, char* argv[]) {
 		
 		Nonbiri::Application app(props);
 		
+		Entity::EntityManager entityManager;
+		
+		EntityID player = entityManager.createEntity("player");
+	
 		app.GetWorld().system("StartupCheck")
 			.kind(flecs::OnStart)
 			.run([](flecs::iter& it) {

@@ -4,6 +4,7 @@
 #include <fstream>
 #include <chrono>
 #include <format>
+#include <string>
 
 namespace Debug {
 	
