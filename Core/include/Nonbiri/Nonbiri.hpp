@@ -4,3 +4,4 @@
 #include "Nonbiri/Platform/Window.hpp"
 #include "Nonbiri/Core/DebugTools.hpp"
 #include "Nonbiri/Core/EntityManager.hpp"
+#include "Nonbiri/Platform/GUI.hpp"
