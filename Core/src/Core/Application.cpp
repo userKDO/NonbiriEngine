@@ -22,6 +22,8 @@ namespace Nonbiri {
 			SDL_RenderClear(renderer);
 		
 			m_World.progress(deltaTime);
+		
+			m_GUI.render(renderer);
 			
 			SDL_RenderPresent(renderer);
 		}
@@ -33,6 +35,8 @@ namespace Nonbiri {
 			if (event.type == SDL_EVENT_QUIT) {
 				m_IsRunning = false;
 			}
+			
+			m_GUI.handleButtonEvent(event);
 		}
 	}
 	
