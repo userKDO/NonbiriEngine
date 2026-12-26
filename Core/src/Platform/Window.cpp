@@ -40,5 +40,20 @@ namespace Nonbiri {
 		SDL_Quit();
 	}
 	
+	void Window::PollEvents(bool& isRunning) {
+		SDL_Event event;
+		while (SDL_PollEvent(&event)) {
+			if (event.type == SDL_EVENT_QUIT) {
+				isRunning = false;
+			}
+			if (m_EventCallback) {
+				m_EventCallback(event);
+			}
+		}
+	}
+	
+	float Window::GetTime() {
+		return static_cast<float>(SDL_GetTicksNS()) / 1'000'000'000.0f;
+	}
 	
 }

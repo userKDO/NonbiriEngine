@@ -1,44 +1,35 @@
 #include "Nonbiri/Core/Application.hpp"
-#include <SDL3/SDL.h>
+#include "Nonbiri/Platform/Renderer.hpp"
 
 namespace Nonbiri {
 	
 	Application::Application(const WindowProps& props) {
 		m_Window = std::make_unique<Window>(props);
+		m_Renderer = std::make_unique<Renderer>(*m_Window);
+		
+		m_Window->SetEventCallback([this](const SDL_Event& e) {
+			m_GUI.handleButtonEvent(e);
+			// New events add here 
+		});
 	}
 	
 	void Application::Run() {
-		uint64_t lastTime = SDL_GetTicksNS();
+		float lastTime = Window::GetTime();
 		
-		while(m_IsRunning) {
-			uint64_t currentTime = SDL_GetTicksNS();
-			float deltaTime = static_cast<float>(currentTime - lastTime) / 1'000'000'000.0f;
+		while (m_IsRunning) {
+			float currentTime = Window::GetTime();
+			float deltaTime = currentTime - lastTime;
 			lastTime = currentTime;
 			
-			PollEvents();
-		
-			SDL_Renderer* renderer = m_Window->GetNativeRenderer();
-			SDL_SetRenderDrawColor(renderer, 30,30,35,255);
-			SDL_RenderClear(renderer);
-		
+			m_Window->PollEvents(m_IsRunning);
+			
+			m_Renderer->BeginFrame();
+			
 			m_World.progress(deltaTime);
-		
-			m_GUI.render(renderer);
+			m_GUI.render(*m_Renderer);
 			
-			SDL_RenderPresent(renderer);
+			m_Renderer->EndFrame();
 		}
 	}
-	
-	void Application::PollEvents() {
-		SDL_Event event;
-		while (SDL_PollEvent(&event)) {
-			if (event.type == SDL_EVENT_QUIT) {
-				m_IsRunning = false;
-			}
-			
-			m_GUI.handleButtonEvent(event);
-		}
-	}
-	
 	
 }
