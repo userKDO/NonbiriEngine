@@ -1,0 +1,7 @@
+# This is a generated file and its contents are an internal implementation detail.
+# The patch step will be re-executed if anything in this file changes.
+# No other meaning or use of this file is supported.
+
+command (connected)=/nix/store/m3n8qqvdqp3mbbkj7gx7jky3xdn6cpfz-cmake-4.1.6/bin/cmake;-Dcan_fetch=YES;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/home/redbeetle/projects/game_engine/NonbiriEngine/_deps/flecs-subbuild/flecs-populate-prefix/tmp/flecs-populate-gitupdate.cmake
+command (disconnected)=/nix/store/m3n8qqvdqp3mbbkj7gx7jky3xdn6cpfz-cmake-4.1.6/bin/cmake;-Dcan_fetch=NO;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/home/redbeetle/projects/game_engine/NonbiriEngine/_deps/flecs-subbuild/flecs-populate-prefix/tmp/flecs-populate-gitupdate.cmake
+work_dir=/home/redbeetle/projects/game_engine/NonbiriEngine/_deps/flecs-src
