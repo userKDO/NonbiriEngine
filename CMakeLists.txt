@@ -39,3 +39,18 @@ target_link_libraries(NonbiriCore
 add_executable(NonbiriApp main.cpp)
 
 target_link_libraries(NonbiriApp PRIVATE NonbiriCore)
+
+option(NONBIRI_BUILD_TESTS "Build Nonbiri engine tests" OFF)
+if(NONBIRI_BUILD_TESTS)
+    enable_testing()
+    add_executable(NonbiriAudioTests tests/AudioTests.cpp)
+    target_include_directories(NonbiriAudioTests PRIVATE "Core/src")
+    target_link_libraries(NonbiriAudioTests PRIVATE NonbiriCore)
+
+    add_test(NAME Audio.Playback COMMAND NonbiriAudioTests)
+    add_test(NAME Audio.Unavailable COMMAND NonbiriAudioTests unavailable)
+    set_tests_properties(Audio.Playback PROPERTIES
+        ENVIRONMENT "SDL_AUDIO_DRIVER=dummy;SDL_VIDEO_DRIVER=dummy;SDL_RENDER_DRIVER=software")
+    set_tests_properties(Audio.Unavailable PROPERTIES
+        ENVIRONMENT "SDL_AUDIO_DRIVER=nonbiri-missing;SDL_VIDEO_DRIVER=dummy;SDL_RENDER_DRIVER=software")
+endif()

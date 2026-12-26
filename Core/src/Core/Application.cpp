@@ -13,6 +13,13 @@ namespace Nonbiri {
 		});
 	}
 	
+	Audio& Application::GetAudio() {
+		if (!m_Audio) {
+			m_Audio = std::make_unique<Audio>();
+		}
+		return *m_Audio;
+	}
+
 	void Application::Run() {
 		float lastTime = Window::GetTime();
 		
