@@ -69,3 +69,5 @@ Testing/
 
 # Local Nix development shell
 /shell.nix
+
+_deps/
