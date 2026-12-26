@@ -1,4 +1,5 @@
 #include "Nonbiri/Platform/GUI.hpp"
+#include "Nonbiri/Platform/Renderer.hpp"
 #include "SDL3/SDL.h"
 
 namespace GUI {
@@ -50,19 +51,18 @@ namespace GUI {
 		}
 	}
 	
-	void Buttons::render(SDL_Renderer* renderer) const {
+	void Buttons::render(Nonbiri::Renderer& renderer) const {
 		for (const auto& btn : m_Buttons) {
 			if (!btn.visible) continue;
-			
+		
+			Nonbiri::Color color{ 70, 130, 220, 255 };
 			if (btn.pressed) {
-				SDL_SetRenderDrawColor(renderer, 50, 110, 200, 255);
+				color = { 50, 110, 200, 255 };
 			} else if (btn.hovered) {
-				SDL_SetRenderDrawColor(renderer, 90, 155, 245, 255);
-			} else {
-				SDL_SetRenderDrawColor(renderer, 70, 130, 220, 255);
+				color = { 90, 155, 245, 255 };
 			}
 			
-			SDL_RenderFillRect(renderer, &btn.rect);
+			renderer.DrawFilledRect(btn.rect.x, btn.rect.y, btn.rect.w, btn.rect.h, color);
 		}
 	}
 	

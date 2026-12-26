@@ -4,9 +4,11 @@
 #include <functional>
 #include <vector>
 
-
 union SDL_Event;
-struct SDL_Renderer;
+
+namespace Nonbiri {
+	class Renderer;
+}
 
 namespace GUI {
 	
@@ -30,7 +32,7 @@ namespace GUI {
 			void SetPosition(ButtonID id, float x, float y);
 			void SetVisible(ButtonID id, bool visible);
 			
-			void render(SDL_Renderer* renderer) const;
+			void render(Nonbiri::Renderer& renderer) const;
 	};
 	
 }
