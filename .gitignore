@@ -71,3 +71,4 @@ Testing/
 /shell.nix
 
 _deps/
+build/
