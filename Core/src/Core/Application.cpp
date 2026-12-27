@@ -1,18 +1,22 @@
 #include "Nonbiri/Core/Application.hpp"
 #include "Nonbiri/Platform/Renderer.hpp"
+#include "Nonbiri/Platform/RawInput.hpp"
+#include <memory>
 
 namespace Nonbiri {
-	
+
 	Application::Application(const WindowProps& props) {
 		m_Window = std::make_unique<Window>(props);
 		m_Renderer = std::make_unique<Renderer>(*m_Window);
-		
+		m_RawInput = std::make_unique<RawInput>();
+
 		m_Window->SetEventCallback([this](const SDL_Event& e) {
 			m_GUI.handleButtonEvent(e);
-			// New events add here 
+			m_RawInput->ProcessEvent(e);
+			// New events add here
 		});
 	}
-	
+
 	Audio& Application::GetAudio() {
 		if (!m_Audio) {
 			m_Audio = std::make_unique<Audio>();
@@ -22,21 +26,23 @@ namespace Nonbiri {
 
 	void Application::Run() {
 		float lastTime = Window::GetTime();
-		
+
 		while (m_IsRunning) {
 			float currentTime = Window::GetTime();
 			float deltaTime = currentTime - lastTime;
 			lastTime = currentTime;
-			
+
+			m_RawInput->BeginFrame();
+
 			m_Window->PollEvents(m_IsRunning);
-			
+
 			m_Renderer->BeginFrame();
-			
+
 			m_World.progress(deltaTime);
 			m_GUI.render(*m_Renderer);
-			
+
 			m_Renderer->EndFrame();
 		}
 	}
-	
+
 }
