@@ -4,6 +4,10 @@
 #include <string>
 #include <memory>
 
+namespace flecs {
+    struct world;
+}
+
 using EntityID = uint64_t;
 constexpr EntityID INVALID_ENTITY = 0;
 
@@ -28,7 +32,8 @@ namespace Entity {
 
     class EntityManager {
     public:
-        EntityManager();
+        // The caller owns the world and must keep it alive for this manager.
+        explicit EntityManager(flecs::world& world);
         ~EntityManager();
 
         EntityManager(const EntityManager&) = delete;
@@ -49,8 +54,6 @@ namespace Entity {
         void setHealth(EntityID id, int current, int max);
         Health getHealth(EntityID id) const;
         void damageEntity(EntityID id, int amount);
-
-        void update(float deltaTime);
 
     private:
         struct Impl;

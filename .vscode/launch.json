@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "NonbiriApp",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Build NonbiriApp",
+            "program": "${workspaceFolder}/build/NonbiriApp",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb"
+        }
+    ]
+}

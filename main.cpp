@@ -10,7 +10,7 @@ int main(int argc, char* argv[]) {
 		
 		Nonbiri::Application app(props);
 		
-		Entity::EntityManager entityManager;
+		Entity::EntityManager entityManager(app.GetWorld());
 	
 		EntityID player = entityManager.createEntity("player");
 		entityManager.setPosition(player, 100.0f, 250.0f);
@@ -22,8 +22,6 @@ int main(int argc, char* argv[]) {
 		
 		entityManager.getHealth(player);
 		
-		entityManager.destroyEntity(player);
-		
 		app.GetGUI().createButton(540.0f, 335.0f, 200.0f, 50.0f, [&app]() {
 			app.Close();
 		});
@@ -32,13 +30,15 @@ int main(int argc, char* argv[]) {
 			Debug::Logger::LogInfo("Button does works!");
 		});
 	
-		app.GetWorld().system("StartupCheck")
+		app.GetWorld().system<const Entity::Position, const Entity::Health>("StartupCheck")
 			.kind(flecs::OnStart)
-			.run([](flecs::iter& it) {
-				Debug::Logger::LogInfo("Flecs OnStart system executed");
+			.each([](flecs::entity e, const Entity::Position& pos, const Entity::Health& hp) {
+				Debug::Logger::LogInfo("Startup entity {} at ({}, {}) with {}/{} HP",
+					e.id(), pos.x, pos.y, hp.current, hp.max);
 			});
 			
 		app.Run();
+		entityManager.destroyEntity(player);
 	} catch (const std::exception& e) {
 		std::cerr << "Fatal Error: " << e.what() << "\n";
 		return -1;
