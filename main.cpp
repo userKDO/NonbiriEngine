@@ -1,13 +1,18 @@
-#include "Nonbiri/Platform/RawInput.hpp"
 #include <Nonbiri/Nonbiri.hpp>
+#include <SDL3/SDL_render.h>
 #include <iostream>
 
 int main(int argc, char* argv[]) {
 	try {
 		Nonbiri::WindowProps props;
 		props.Title = "Nonbiri Engine - Sandbox";
-		props.Width = 1280;
-		props.Height = 720;
+		props.Width = 1600;
+		props.Height = 900;
+
+		props.LogicalWidth = 1600;
+		props.LogicalHeight = 900;
+
+		props.PresentationMode = SDL_LOGICAL_PRESENTATION_LETTERBOX;
 
 		Nonbiri::Application app(props);
 
