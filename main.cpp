@@ -23,7 +23,6 @@ int main(int argc, char* argv[]) {
 		auto& audio = app.GetAudio();
 		const auto click = audio.LoadWAV("assets/Piko-Pop.wav");
 
-
 		EntityID player = entityManager.createEntity("player");
 		entityManager.setPosition(player, 100.0f, 250.0f);
 		entityManager.getPosition(player);
@@ -39,8 +38,6 @@ int main(int argc, char* argv[]) {
 		app.GetGUI().createButton(540.0f, 335.0f, 200.0f, 50.0f, [&app]() {
 			app.Close();
 		});
-
-
 
 		app.GetGUI().createButton(120.0f, 120.0f, 100.0f, 10.0f, [&audio, click]() {
 			audio.Play(click, {.Volume = 0.6f});

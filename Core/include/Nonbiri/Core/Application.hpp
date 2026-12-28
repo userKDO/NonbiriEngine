@@ -8,6 +8,10 @@
 #include <flecs.h>
 #include <memory>
 
+namespace GUI {
+   class Buttons;
+}
+
 namespace Nonbiri {
 
 	class Application {

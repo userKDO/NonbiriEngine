@@ -10,7 +10,10 @@ namespace Nonbiri {
 		m_Renderer = std::make_unique<Renderer>(*m_Window);
 		m_RawInput = std::make_unique<RawInput>();
 
+		m_GUI.Init(*m_Window, *m_Renderer);
+
 		m_Window->SetEventCallback([this](const SDL_Event& e) {
+		   m_GUI.ImGui_ProcessEvent(e);
 			m_GUI.handleButtonEvent(e);
 			m_RawInput->ProcessEvent(e);
 			// New events add here
@@ -37,9 +40,16 @@ namespace Nonbiri {
 			m_Window->PollEvents(m_IsRunning);
 
 			m_Renderer->BeginFrame();
+			// frame started for ImGui
+			m_GUI.ImGui_NewFrame();
+			m_GUI.ImGui_ShowDemoWindow();
 
 			m_World.progress(deltaTime);
 			m_GUI.render(*m_Renderer);
+
+			// Fibalization and render of ImGui above all of these methods
+			m_GUI.ImGui_Render();
+			m_GUI.ImGuiSetRenderDrawData(*m_Renderer);
 
 			m_Renderer->EndFrame();
 		}
