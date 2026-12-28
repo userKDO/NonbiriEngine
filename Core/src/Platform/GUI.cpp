@@ -1,6 +1,11 @@
 #include "Nonbiri/Platform/GUI.hpp"
 #include "Nonbiri/Platform/Renderer.hpp"
+#include <Nonbiri/Platform/Window.hpp>
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_render.h>
+#include <imgui.h>
+#include <imgui_impl_sdl3.h>
+#include <imgui_impl_sdlrenderer3.h>
 
 namespace GUI {
 
@@ -13,7 +18,9 @@ namespace GUI {
 	};
 
 	Buttons::Buttons() = default;
-	Buttons::~Buttons() = default;
+	Buttons::~Buttons() {
+		ImGui_GarbageCollector();
+	}
 
 	ButtonID Buttons::createButton(float x, float y, float w, float h, std::function<void()> onClick) {
 		Button btn;
@@ -79,4 +86,76 @@ namespace GUI {
 		}
 	}
 
+	void Buttons::ImGuiSDL3Init(Nonbiri::Window& window ,Nonbiri::Renderer& renderer) {
+	   ImGui_ImplSDL3_InitForSDLRenderer(window.GetNativeWindow(), renderer.GetNativeRenderer());
+	}
+
+	void Buttons::ImGuiImplSDLRenderer3Init(Nonbiri::Renderer& renderer) {
+	   ImGui_ImplSDLRenderer3_Init(renderer.GetNativeRenderer());
+	}
+
+	void Buttons::Init(Nonbiri::Window& window, Nonbiri::Renderer& renderer) {
+	   if (m_Initialized) return;
+
+	   IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGuiIO& io = ImGui::GetIO();
+		io.ConfigFlags |= ImGuiConfigFlags_DockingEnable; // enables docking
+
+		ImGui::StyleColorsDark();
+
+		ImGuiSDL3Init(window, renderer);
+		ImGuiImplSDLRenderer3Init(renderer);
+
+		m_Initialized = true;
+	}
+
+	void Buttons::ImGuiSDL3_NewFrame() {
+	   ImGui_ImplSDL3_NewFrame();
+	}
+
+	void Buttons::ImGuiSDLRenderer3_NewFrame() {
+	   ImGui_ImplSDLRenderer3_NewFrame();
+	}
+
+	void Buttons::ImGui_NewFrame() {
+	   ImGuiSDLRenderer3_NewFrame();
+		ImGuiSDL3_NewFrame();
+		ImGui::NewFrame();
+	}
+
+	void Buttons::ImGui_ShowDemoWindow() {
+	   ImGui::ShowDemoWindow();
+		ImGui::Begin("Test");
+		ImGui::Text("Hi Nonbiri");
+		ImGui::End();
+	}
+
+	// REALISATION OF OTHER GUI COMPONENTS HERE
+
+	void Buttons::ImGui_Render() {
+	   ImGui::Render();
+	}
+
+
+	// - - - - - - - - - - - - - - - - - - - - - - - - -
+
+	void Buttons::ImGui_GarbageCollector() { // put this out of while() cycle
+	   if (!m_Initialized) return;
+
+	   ImGui_ImplSDLRenderer3_Shutdown();
+		ImGui_ImplSDL3_Shutdown();
+	   ImGui::DestroyContext();
+
+		m_Initialized = false;
+	}
+
+	void Buttons::ImGuiSetRenderDrawData(Nonbiri::Renderer &renderer) {
+	   ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), renderer.GetNativeRenderer());
+	}
+
+	void Buttons::ImGui_ProcessEvent(const SDL_Event &e) {
+	   if (!m_Initialized) return;
+		ImGui_ImplSDL3_ProcessEvent(&e);
+	}
 }
