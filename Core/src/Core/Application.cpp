@@ -47,6 +47,7 @@ namespace Nonbiri {
 			m_GUI.ImGui_ShowFPS("FPS: ");
 
 			m_World.progress(deltaTime);
+			m_Renderer->DrawFilledRect(200.0f, 150.0f, 100.0f, 100.0f, { 220, 70, 70, 255 });
 			m_GUI.render(*m_Renderer);
 
 			// Finalization and render of ImGui above all of these methods

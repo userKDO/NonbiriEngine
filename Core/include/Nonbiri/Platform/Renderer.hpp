@@ -1,5 +1,6 @@
 #pragma once
 
+#include <SDL3/SDL_gpu.h>
 #include <cstdint>
 #include <vector>
 #include "Nonbiri/Platform/Window.hpp"
@@ -16,6 +17,13 @@ namespace Nonbiri {
 		std::uint8_t a = 255;
 	};
 
+	struct RectInstance {
+	   float x, y, w, h;
+		float r, g, b, a;
+		float screenW, screenH;
+		float _pad0 = 0.0f, _pad1 = 0.0f;
+	};
+
 	class Renderer {
 		public:
 			explicit Renderer(Window& window);
@@ -28,6 +36,8 @@ namespace Nonbiri {
 			void EndFrame();
 			void PrepareFrame();
 			void RenderScene();
+			void CreatePipeLine();
+			void DrawFilledRect(float x, float y, float w, float h, const Color& color);
 
 			SDL_GPUDevice* GetDevice() const { return m_Device; }
 			SDL_Window* GetWindow() const { return m_Window; }
@@ -42,6 +52,12 @@ namespace Nonbiri {
 			SDL_GPURenderPass* m_RenderPass = nullptr;
 			SDL_FColor m_ClearColor{};
 			//SDL_Renderer* m_Renderer = nullptr;
+
+			SDL_GPUGraphicsPipeline* m_RectPipeline = nullptr;
+			SDL_GPUBuffer* m_RectStorageBuffer = nullptr;
+			SDL_GPUTransferBuffer* m_RectTransferBuffer = nullptr;
+			std::uint32_t m_MaxRects = 10000;
+			std::vector<RectInstance> m_RectBatch;
 	};
 
 }
