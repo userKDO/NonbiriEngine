@@ -124,23 +124,30 @@ namespace GUI {
 		ImGui::NewFrame();
 	}
 
-	void Buttons::ImGui_ShowDemoWindow() {
-	   ImGui::ShowDemoWindow();
-		ImGui::Begin("Test");
-		ImGui::Text("Hi Nonbiri");
-		ImGui::End();
-	}
-
-	// REALISATION OF OTHER GUI COMPONENTS HERE
-
 	void Buttons::ImGui_Render() {
 	   ImGui::Render();
 	}
 
+	// REALISATION OF OTHER GUI COMPONENTS HERE
 
+	void Buttons::ImGui_ShowDemoWindow() {
+	   ImGui::ShowDemoWindow();
+		ImGui::Begin("GOLDA");
+		ImGui::Text("TEST");
+		ImGui::End();
+	}
+
+	void Buttons::ImGui_ShowProgressBar() {
+	   float progress = 0.0f;
+		ImGui::ProgressBar(progress);
+	}
+
+	void Buttons::ImGui_ShowFPS(const std::string& msg) {
+	   ImGui::Text("%s: %.1f", msg.c_str(), ImGui::GetIO().Framerate);
+	}
 	// - - - - - - - - - - - - - - - - - - - - - - - - -
 
-	void Buttons::ImGui_GarbageCollector() { // put this out of while() cycle
+	void Buttons::ImGui_GarbageCollector() {
 	   if (!m_Initialized) return;
 
 	   ImGui_ImplSDLRenderer3_Shutdown();

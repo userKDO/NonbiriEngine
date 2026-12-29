@@ -2,6 +2,7 @@
 
 #include <functional>
 #include <vector>
+#include <format>
 
 union SDL_Event;
 
@@ -54,7 +55,12 @@ namespace GUI {
 			void ImGui_GarbageCollector();
 			// Interface part
 			void ImGui_ShowDemoWindow();
-
+			void ImGui_ShowProgressBar();
+			void ImGui_ShowFPS(const std::string& msg);
+			template<typename... Args>
+			static void ImGui_ShowFPS(std::format_string<Args...> fmt, Args&&... args) {
+			   ImGui_ShowFPS(std::format(fmt, std::forward<Args>(args)...));
+			}
 	};
 
 }
