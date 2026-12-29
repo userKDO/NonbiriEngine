@@ -31,7 +31,7 @@ namespace Nonbiri {
 
 	void Renderer::BeginFrame(const Color& clearColor) {
 		m_ClearColor = {
-		   clearColor.r / 255.0f,
+		  clearColor.r / 255.0f,
 			clearColor.g / 255.0f,
 			clearColor.b / 255.0f,
 			clearColor.a / 255.0f

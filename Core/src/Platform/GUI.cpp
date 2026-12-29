@@ -168,4 +168,84 @@ namespace GUI {
 	   if (!m_Initialized) return;
 		ImGui_ImplSDL3_ProcessEvent(&e);
 	}
+
+  void Buttons::ImGui_DrawApplication() {
+    const ImGuiViewport* vp = ImGui::GetMainViewport();
+
+    ImGui::SetNextWindowPos(vp->WorkPos);
+    ImGui::SetNextWindowSize(vp->WorkSize);
+
+    ImGuiWindowFlags flags =
+        ImGuiWindowFlags_NoDecoration |
+        ImGuiWindowFlags_NoMove |
+        ImGuiWindowFlags_NoSavedSettings |
+        ImGuiWindowFlags_MenuBar;
+
+    ImGui::Begin("Application", nullptr, flags);
+
+    // Menu bar
+    if (ImGui::BeginMenuBar()) {
+        if (ImGui::BeginMenu("File")) {
+          ImGui::MenuItem("New");
+          ImGui::MenuItem("Open");
+          ImGui::MenuItem("Save");
+          ImGui::EndMenu();
+        }
+
+        if (ImGui::BeginMenu("Edit")) {
+          ImGui::MenuItem("Chyoto");
+          ImGui::EndMenu();
+        }
+
+        ImGui::EndMenuBar();
+    }
+
+    // Toolbar
+    ImGui::Button("Scene");
+
+    ImGui::Separator();
+
+    // Reserve space for the status bar
+    float height = ImGui::GetContentRegionAvail().y
+                 - ImGui::GetFrameHeightWithSpacing();
+
+    // Sidebar
+    ImGui::BeginChild("Sidebar", ImVec2(200, height),
+        ImGuiChildFlags_Borders |
+        ImGuiChildFlags_ResizeX);
+
+    ImGui::SeparatorText("Workspace");
+
+    static int selected = 0;
+
+    if (ImGui::Selectable("Projects", selected == 0))
+        selected = 0;
+
+    if (ImGui::Selectable("Documents", selected == 1))
+        selected = 1;
+
+    if (ImGui::Selectable("Settings", selected == 2))
+        selected = 2;
+
+    ImGui::EndChild();
+
+    ImGui::SameLine();
+
+    // Main content
+    ImGui::BeginChild("Content", ImVec2(0, height),
+                      ImGuiChildFlags_Borders);
+
+    switch (selected) {
+        case 0: ImGui::Text("Projects");  break;
+        case 1: ImGui::Text("Documents"); break;
+        case 2: ImGui::Text("Settings");  break;
+    }
+
+    ImGui::EndChild();
+
+    // Status bar
+    ImGui::TextDisabled("Ready");
+
+    ImGui::End();
+  }
 }
