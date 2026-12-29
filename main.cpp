@@ -6,11 +6,11 @@ int main(int argc, char* argv[]) {
 	try {
 		Nonbiri::WindowProps props;
 		props.Title = "Nonbiri Engine - Sandbox";
-		props.Width = 1600;
-		props.Height = 900;
+		props.Width = 1920;
+		props.Height = 1080;
 
-		props.LogicalWidth = 1600;
-		props.LogicalHeight = 900;
+		props.LogicalWidth = 1920;
+		props.LogicalHeight = 1080;
 
 		props.PresentationMode = SDL_LOGICAL_PRESENTATION_LETTERBOX;
 
