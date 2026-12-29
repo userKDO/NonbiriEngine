@@ -49,9 +49,14 @@ namespace Nonbiri {
 			m_World.progress(deltaTime);
 			m_GUI.render(*m_Renderer);
 
-			// Fibalization and render of ImGui above all of these methods
+			// Finalization and render of ImGui above all of these methods
 			m_GUI.ImGui_Render();
-			m_GUI.ImGuiSetRenderDrawData(*m_Renderer);
+
+			m_Renderer->PrepareFrame();
+			m_GUI.ImGui_PrepareDrawData(*m_Renderer);
+
+			m_Renderer->RenderScene();
+			m_GUI.ImGui_SetRenderDrawData(*m_Renderer);
 
 			m_Renderer->EndFrame();
 		}
