@@ -25,12 +25,6 @@ namespace GUI {
 			// ImGui methods
 			bool m_Initialized = false;
 
-			void ImGuiSDL3Init(Nonbiri::Window& window, Nonbiri::Renderer& renderer);
-			void ImGuiImplSDLRenderer3Init(Nonbiri::Renderer& renderer);
-
-			void ImGuiSDL3_NewFrame();
-			void ImGuiSDLRenderer3_NewFrame();
-
 		public:
 			Buttons();
 			~Buttons(); // destructor
@@ -48,8 +42,9 @@ namespace GUI {
 			void Init(Nonbiri::Window& window, Nonbiri::Renderer& renderer);
 			void ImGui_NewFrame();
 			void ImGui_Render();
+			void ImGui_PrepareDrawData(Nonbiri::Renderer& renderer);
 			//void ImGui_RenderClear();
-			void ImGuiSetRenderDrawData(Nonbiri::Renderer& renderer);
+			void ImGui_SetRenderDrawData(Nonbiri::Renderer& renderer);
 			void ImGui_ProcessEvent(const SDL_Event& e);
 
 			void ImGui_GarbageCollector();

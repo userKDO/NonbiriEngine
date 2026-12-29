@@ -25,34 +25,33 @@ namespace Nonbiri {
 			throw std::runtime_error(std::string("Failed to create SDL Window: ") + SDL_GetError());
 		}
 
-		m_Renderer = SDL_CreateRenderer(m_Window, nullptr);
-		if (!m_Renderer) {
-			SDL_DestroyWindow(m_Window);
-			SDL_Quit();
-			throw std::runtime_error(std::string("Failed to create SDL Renderer: ") + SDL_GetError());
-		}
+		//m_Renderer = SDL_CreateRenderer(m_Window, nullptr);
+		//if (!m_Renderer) {
+		//	SDL_DestroyWindow(m_Window);
+		//	SDL_Quit();
+		//	throw std::runtime_error(std::string("Failed to create SDL Renderer: ") + SDL_GetError());
+		//}
 
-		if (m_Data.LogicalWidth > 0 && m_Data.LogicalHeight > 0) {
-		   SetLogicalPresentation(m_Data.LogicalWidth, m_Data.LogicalHeight, m_Data.PresentationMode);
-		}
-
-	}
-
-	void Window::SetLogicalPresentation(uint32_t width, uint32_t height, SDL_RendererLogicalPresentation mode) {
-	   m_Data.LogicalWidth = width;
-		m_Data.LogicalHeight = height;
-		m_Data.PresentationMode = mode;
-
-		if (!SDL_SetRenderLogicalPresentation(m_Renderer, static_cast<int>(width), static_cast<int>(height), mode)) {
-		   throw std::runtime_error(std::string("Failed to set logical presentation: ") + SDL_GetError());
-		}
+		//if (m_Data.LogicalWidth > 0 && m_Data.LogicalHeight > 0) {
+		//   SetLogicalPresentation(m_Data.LogicalWidth, m_Data.LogicalHeight, m_Data.PresentationMode);
+		//}
 
 	}
+
+	//void Window::SetLogicalPresentation(uint32_t width, uint32_t height, SDL_RendererLogicalPresentation mode) {
+	//   m_Data.LogicalWidth = width;
+	//	m_Data.LogicalHeight = height;
+	//	m_Data.PresentationMode = mode;
+
+	//	if (!SDL_SetRenderLogicalPresentation(m_Renderer, static_cast<int>(width), static_cast<int>(height), mode)) {
+	//	   throw std::runtime_error(std::string("Failed to set logical presentation: ") + SDL_GetError());
+	//	}
+	//}
 
 	Window::~Window() {
-		if (m_Renderer) {
-			SDL_DestroyRenderer(m_Renderer);
-		}
+		//if (m_Renderer) {
+		//	SDL_DestroyRenderer(m_Renderer);
+		//}
 
 		if (m_Window) {
 			SDL_DestroyWindow(m_Window);
@@ -63,9 +62,9 @@ namespace Nonbiri {
 	void Window::PollEvents(bool& isRunning) {
 		SDL_Event event;
 		while (SDL_PollEvent(&event)) {
-		   if (m_Data.LogicalWidth > 0 && m_Data.LogicalHeight > 0) {
-				SDL_ConvertEventToRenderCoordinates(m_Renderer, &event);
-			}
+		   //if (m_Data.LogicalWidth > 0 && m_Data.LogicalHeight > 0) {
+			//	SDL_ConvertEventToRenderCoordinates(m_Renderer, &event);
+			//}
 
 			if (event.type == SDL_EVENT_QUIT) {
 				isRunning = false;

@@ -2,10 +2,11 @@
 #include "Nonbiri/Platform/Renderer.hpp"
 #include <Nonbiri/Platform/Window.hpp>
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_gpu.h>
 #include <SDL3/SDL_render.h>
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
-#include <imgui_impl_sdlrenderer3.h>
+#include <imgui_impl_sdlgpu3.h>
 
 namespace GUI {
 
@@ -59,19 +60,21 @@ namespace GUI {
 	}
 
 	void Buttons::render(Nonbiri::Renderer& renderer) const {
-		for (const auto& btn : m_Buttons) {
-			if (!btn.visible) continue;
-
-			Nonbiri::Color color{ 70, 130, 220, 255 };
-			if (btn.pressed) {
-				color = { 50, 110, 200, 255 };
-			} else if (btn.hovered) {
-				color = { 90, 155, 245, 255 };
-			}
-
-			renderer.DrawFilledRect(btn.rect.x, btn.rect.y, btn.rect.w, btn.rect.h, color);
-		}
+	   (void)renderer;
 	}
+		//for (const auto& btn : m_Buttons) {
+			//if (!btn.visible) continue;
+
+			//Nonbiri::Color color{ 70, 130, 220, 255 };
+			//if (btn.pressed) {
+			//	color = { 50, 110, 200, 255 };
+			//} else if (btn.hovered) {
+			//	color = { 90, 155, 245, 255 };
+			//}
+
+			//renderer.DrawFilledRect(btn.rect.x, btn.rect.y, btn.rect.w, btn.rect.h, color);
+			//}
+			//}
 
 	void Buttons::SetPosition(ButtonID id, float x, float y) {
 		if (id < m_Buttons.size()) {
@@ -86,14 +89,6 @@ namespace GUI {
 		}
 	}
 
-	void Buttons::ImGuiSDL3Init(Nonbiri::Window& window ,Nonbiri::Renderer& renderer) {
-	   ImGui_ImplSDL3_InitForSDLRenderer(window.GetNativeWindow(), renderer.GetNativeRenderer());
-	}
-
-	void Buttons::ImGuiImplSDLRenderer3Init(Nonbiri::Renderer& renderer) {
-	   ImGui_ImplSDLRenderer3_Init(renderer.GetNativeRenderer());
-	}
-
 	void Buttons::Init(Nonbiri::Window& window, Nonbiri::Renderer& renderer) {
 	   if (m_Initialized) return;
 
@@ -104,28 +99,38 @@ namespace GUI {
 
 		ImGui::StyleColorsDark();
 
-		ImGuiSDL3Init(window, renderer);
-		ImGuiImplSDLRenderer3Init(renderer);
+		ImGui_ImplSDL3_InitForSDLGPU(window.GetNativeWindow());
 
+		ImGui_ImplSDLGPU3_InitInfo initInfo{};
+		initInfo.Device = renderer.GetDevice();
+		initInfo.ColorTargetFormat = SDL_GetGPUSwapchainTextureFormat(renderer.GetDevice(), window.GetNativeWindow());
+		initInfo.MSAASamples = SDL_GPU_SAMPLECOUNT_1;
+		ImGui_ImplSDLGPU3_Init(&initInfo);
 		m_Initialized = true;
 	}
 
-	void Buttons::ImGuiSDL3_NewFrame() {
-	   ImGui_ImplSDL3_NewFrame();
-	}
-
-	void Buttons::ImGuiSDLRenderer3_NewFrame() {
-	   ImGui_ImplSDLRenderer3_NewFrame();
-	}
-
 	void Buttons::ImGui_NewFrame() {
-	   ImGuiSDLRenderer3_NewFrame();
-		ImGuiSDL3_NewFrame();
+	   ImGui_ImplSDLGPU3_NewFrame();
+		ImGui_ImplSDL3_NewFrame();
 		ImGui::NewFrame();
 	}
 
 	void Buttons::ImGui_Render() {
 	   ImGui::Render();
+	}
+
+	void Buttons::ImGui_PrepareDrawData(Nonbiri::Renderer& renderer) {
+	   if (auto* cmd = renderer.GetCommandBuffer()) {
+			ImGui_ImplSDLGPU3_PrepareDrawData(ImGui::GetDrawData(), cmd);
+		}
+	}
+
+	void Buttons::ImGui_SetRenderDrawData(Nonbiri::Renderer &renderer) {
+	   auto* cmd = renderer.GetCommandBuffer();
+		auto* pass = renderer.GetRenderPass();
+		if (cmd && pass) {
+		   ImGui_ImplSDLGPU3_RenderDrawData(ImGui::GetDrawData(), cmd, pass);
+		}
 	}
 
 	// REALISATION OF OTHER GUI COMPONENTS HERE
@@ -150,15 +155,13 @@ namespace GUI {
 	void Buttons::ImGui_GarbageCollector() {
 	   if (!m_Initialized) return;
 
-	   ImGui_ImplSDLRenderer3_Shutdown();
+	   SDL_WaitForGPUIdle(ImGui::GetIO().BackendRendererUserData ? nullptr : nullptr);
+
+		ImGui_ImplSDLGPU3_Shutdown();
 		ImGui_ImplSDL3_Shutdown();
 	   ImGui::DestroyContext();
 
 		m_Initialized = false;
-	}
-
-	void Buttons::ImGuiSetRenderDrawData(Nonbiri::Renderer &renderer) {
-	   ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), renderer.GetNativeRenderer());
 	}
 
 	void Buttons::ImGui_ProcessEvent(const SDL_Event &e) {

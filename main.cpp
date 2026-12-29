@@ -9,10 +9,10 @@ int main(int argc, char* argv[]) {
 		props.Width = 1920;
 		props.Height = 1080;
 
-		props.LogicalWidth = 1920;
-		props.LogicalHeight = 1080;
+		//props.LogicalWidth = 1920;
+		//props.LogicalHeight = 1080;
 
-		props.PresentationMode = SDL_LOGICAL_PRESENTATION_LETTERBOX;
+		//props.PresentationMode = SDL_LOGICAL_PRESENTATION_LETTERBOX;
 
 		Nonbiri::Application app(props);
 
