@@ -38,7 +38,7 @@ namespace Nonbiri {
 			void RenderScene();
 			void CreatePipeLine();
 			void DrawFilledRect(float x, float y, float w, float h, const Color& color);
-
+			void DisableVsync();
 			SDL_GPUDevice* GetDevice() const { return m_Device; }
 			SDL_Window* GetWindow() const { return m_Window; }
 			SDL_GPUCommandBuffer* GetCommandBuffer() const { return m_CmdBuffer; }

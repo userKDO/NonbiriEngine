@@ -184,6 +184,10 @@ namespace Nonbiri {
 		}
 	}
 
+	void Renderer::DisableVsync() {
+	   SDL_SetGPUSwapchainParameters(m_Device, m_Window, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, SDL_GPU_PRESENTMODE_IMMEDIATE);
+	}
+
 	void Renderer::EndFrame() {
 		if (m_RenderPass) {
 		   SDL_EndGPURenderPass(m_RenderPass);
