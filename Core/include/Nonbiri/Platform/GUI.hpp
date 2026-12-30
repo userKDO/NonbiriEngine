@@ -56,6 +56,7 @@ namespace GUI {
 			static void ImGui_ShowFPS(std::format_string<Args...> fmt, Args&&... args) {
 			   ImGui_ShowFPS(std::format(fmt, std::forward<Args>(args)...));
 			}
+      void ImGui_DrawApplication();
 	};
 
 }

@@ -16,7 +16,7 @@ int main(int argc, char* argv[]) {
 
 		Nonbiri::Application app(props);
 
-		Entity::EntityManager entityManager;
+		Entity::EntityManager entityManager(app.GetWorld());
 
 		app.GetRenderer().DisableVsync();
 
@@ -35,8 +35,6 @@ int main(int argc, char* argv[]) {
 
 		entityManager.getHealth(player);
 
-		entityManager.destroyEntity(player);
-
 		app.GetGUI().createButton(540.0f, 335.0f, 200.0f, 50.0f, [&app]() {
 			app.Close();
 		});
@@ -46,15 +44,23 @@ int main(int argc, char* argv[]) {
 			Debug::Logger::LogInfo("Button does works!");
 		});
 
+		app.GetWorld().system<const Entity::Position, const Entity::Health>("StartupCheck")
+			.kind(flecs::OnStart)
+			.each([](flecs::entity e, const Entity::Position& pos, const Entity::Health& hp) {
+				Debug::Logger::LogInfo("Startup entity {} at ({}, {}) with {}/{} HP",
+					e.id(), pos.x, pos.y, hp.current, hp.max);
+			});
+
 		app.GetWorld().system("InputSystem")
 			.kind(flecs::OnUpdate)
 			.run([&](flecs::iter& it) {
- 		      if (input.IsKeyPressed(Nonbiri::Key::Escape)) {
-               app.Close();
-            }
+				if (input.IsKeyPressed(Nonbiri::Key::Escape)) {
+					app.Close();
+				}
 			}); // here's all input
 
 		app.Run();
+		entityManager.destroyEntity(player);
 	} catch (const std::exception& e) {
 		std::cerr << "Fatal Error: " << e.what() << "\n";
 		return -1;

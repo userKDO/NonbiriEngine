@@ -42,9 +42,10 @@ namespace Nonbiri {
 			m_Renderer->BeginFrame();
 			// frame started for ImGui
 			m_GUI.ImGui_NewFrame();
-			m_GUI.ImGui_ShowDemoWindow();
-			m_GUI.ImGui_ShowProgressBar();
-			m_GUI.ImGui_ShowFPS("FPS: ");
+			//m_GUI.ImGui_ShowDemoWindow();
+			//m_GUI.ImGui_ShowProgressBar();
+			//m_GUI.ImGui_ShowFPS("FPS: ");
+      m_GUI.ImGui_DrawApplication();
 
 			m_World.progress(deltaTime);
 			m_Renderer->DrawFilledRect(200.0f, 150.0f, 100.0f, 100.0f, { 220, 70, 70, 255 });
