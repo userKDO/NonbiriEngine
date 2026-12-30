@@ -1,5 +1,5 @@
+#include "Nonbiri/Platform/Renderer.hpp"
 #include <Nonbiri/Nonbiri.hpp>
-#include <SDL3/SDL_render.h>
 #include <iostream>
 
 int main(int argc, char* argv[]) {
@@ -17,6 +17,8 @@ int main(int argc, char* argv[]) {
 		Nonbiri::Application app(props);
 
 		Entity::EntityManager entityManager(app.GetWorld());
+
+		app.GetRenderer().DisableVsync();
 
 		auto& input = app.GetInput();
 

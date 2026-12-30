@@ -60,21 +60,19 @@ namespace GUI {
 	}
 
 	void Buttons::render(Nonbiri::Renderer& renderer) const {
-	   (void)renderer;
+		for (const auto& btn : m_Buttons) {
+			if (!btn.visible) continue;
+
+			Nonbiri::Color color{ 70, 130, 220, 255 };
+			if (btn.pressed) {
+				color = { 50, 110, 200, 255 };
+			} else if (btn.hovered) {
+				color = { 90, 155, 245, 255 };
+			}
+
+			renderer.DrawFilledRect(btn.rect.x, btn.rect.y, btn.rect.w, btn.rect.h, color);
+		}
 	}
-		//for (const auto& btn : m_Buttons) {
-			//if (!btn.visible) continue;
-
-			//Nonbiri::Color color{ 70, 130, 220, 255 };
-			//if (btn.pressed) {
-			//	color = { 50, 110, 200, 255 };
-			//} else if (btn.hovered) {
-			//	color = { 90, 155, 245, 255 };
-			//}
-
-			//renderer.DrawFilledRect(btn.rect.x, btn.rect.y, btn.rect.w, btn.rect.h, color);
-			//}
-			//}
 
 	void Buttons::SetPosition(ButtonID id, float x, float y) {
 		if (id < m_Buttons.size()) {
@@ -154,8 +152,6 @@ namespace GUI {
 
 	void Buttons::ImGui_GarbageCollector() {
 	   if (!m_Initialized) return;
-
-	   SDL_WaitForGPUIdle(ImGui::GetIO().BackendRendererUserData ? nullptr : nullptr);
 
 		ImGui_ImplSDLGPU3_Shutdown();
 		ImGui_ImplSDL3_Shutdown();
