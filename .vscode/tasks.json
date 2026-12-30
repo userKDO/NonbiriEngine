@@ -1,0 +1,16 @@
+{
+    "tasks": [
+        {
+            "type": "process",
+            "label": "Build NonbiriApp",
+            "command": "cmake",
+            "args": ["--build", "${workspaceFolder}/build", "--target", "NonbiriApp"],
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ],
+    "version": "2.0.0"
+}
