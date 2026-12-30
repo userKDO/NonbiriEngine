@@ -6,16 +6,18 @@
 namespace Entity {
 
     struct EntityManager::Impl {
-        flecs::world world;
+        flecs::world& world;
     };
 
-    EntityManager::EntityManager() : m_impl(std::make_unique<Impl>()) {
-        m_impl->world.system<Health>("CheckDeathSystem")
-            .each([](flecs::entity e, Health& hp) {
-                if (0 >= hp.current) {
-                    e.destruct();
-                }
-            });
+    EntityManager::EntityManager(flecs::world& world) : m_impl(std::make_unique<Impl>(world)) {
+        if (!world.lookup("CheckDeathSystem")) {
+            world.system<const Health>("CheckDeathSystem")
+                .each([](flecs::entity e, const Health& hp) {
+                    if (hp.current <= 0) {
+                        e.destruct();
+                    }
+                });
+        }
     }
 
     EntityManager::~EntityManager() = default;
@@ -124,7 +126,4 @@ namespace Entity {
         }
     }
 
-    void EntityManager::update(float deltaTime) {
-        m_impl->world.progress(deltaTime);
-    }
 }
